@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Biên bản bàn giao {{h.number}}</title>
+<style>
+  @page { size: A4; margin: 20mm 15mm 20mm 25mm; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.4; color: #000; margin: 0; }
+  @media screen { body { width: 210mm; padding: 20mm 15mm 20mm 25mm; box-sizing: border-box; background: #fff; } }
+  p { margin: 0 0 5pt; text-align: justify; }
+  .c { text-align: center; } .b { font-weight: bold; } .i { font-style: italic; } .u { text-decoration: underline; }
+  .nation { text-align: center; font-weight: bold; margin: 0; }
+  .title { text-align: center; font-weight: bold; font-size: 16pt; margin: 18pt 0 2pt; }
+  .ref { text-align: center; font-style: italic; margin: 0 0 12pt; }
+  .side { font-weight: bold; margin: 8pt 0 3pt; }
+  .ind { padding-left: 10mm; margin: 0 0 3pt; }
+  table.items { width: 100%; border-collapse: collapse; font-size: 12pt; margin: 6pt 0 8pt; }
+  table.items th, table.items td { border: 1px solid #000; padding: 4pt 6pt; vertical-align: middle; }
+  table.items th { font-weight: bold; text-align: center; }
+  table.items tr { page-break-inside: avoid; }
+  table.sign { width: 100%; margin-top: 16pt; page-break-inside: avoid; }
+  table.sign td { width: 50%; text-align: center; vertical-align: top; }
+  .space { height: 30mm; }
+</style></head>
+<body>
+<p class="nation">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+<p class="nation"><span class="u">Độc lập - Tự do - Hạnh phúc</span></p>
+
+<p class="title">BIÊN BẢN BÀN GIAO THIẾT BỊ</p>
+{{#h.has_ref}}<p class="ref">(V/v bàn giao thiết bị cung cấp theo {{h.ref_text}})</p>{{/h.has_ref}}
+
+<p>Hôm nay, ngày {{h.day}} tháng {{h.month}} năm {{h.year}}, tại {{h.place}}. Chúng tôi gồm:</p>
+
+<p class="side">I. Bên giao: {{seller.name}}</p>
+<p class="ind">Ông/Bà: {{h.giver_rep_upper}}</p>
+<p class="ind">Chức danh: {{h.giver_position}}</p>
+{{#h.giver_dept}}<p class="ind">Bộ phận: {{h.giver_dept}}</p>{{/h.giver_dept}}
+
+<p class="side">II. Bên nhận: {{h.receiver_name}}</p>
+<p class="ind">Ông/Bà: {{h.receiver_rep}}</p>
+<p class="ind">Chức danh: {{h.receiver_position}}</p>
+{{#h.receiver_phone}}<p class="ind">Điện thoại: {{h.receiver_phone}}</p>{{/h.receiver_phone}}
+
+<p>{{seller.name}} đã tiến hành bàn giao thiết bị cho {{h.receiver_name}} tại: {{h.place}} theo số lượng sau:</p>
+<table class="items">
+  <thead><tr><th style="width:12mm">STT</th><th>Tên hàng hóa, dịch vụ</th><th style="width:26mm">Đơn vị tính</th><th style="width:24mm">Số lượng</th></tr></thead>
+  <tbody>
+  {{#items}}<tr><td class="c">{{index}}</td><td>{{name}}{{#note}} <i>({{note}})</i>{{/note}}</td><td class="c">{{unit}}</td><td class="c">{{qty_fmt}}</td></tr>{{/items}}
+  {{^items}}<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>{{/items}}
+  </tbody>
+</table>
+<p>Toàn bộ hàng hóa đã được bàn giao đầy đủ, đúng số lượng, chất lượng.</p>
+<p>Biên bản được lập thành 02 bản, mỗi bên giữ 01 bản.</p>
+
+<table class="sign">
+  <tr><td class="b">NGƯỜI BÀN GIAO</td><td class="b">NGƯỜI NHẬN BÀN GIAO</td></tr>
+  <tr><td class="i">(Ký, ghi rõ họ tên)</td><td class="i">(Ký, ghi rõ họ tên)</td></tr>
+  <tr><td class="space"></td><td class="space"></td></tr>
+  <tr><td class="b">{{h.giver_sign}}</td><td class="b">{{h.receiver_sign}}</td></tr>
+</table>
+</body></html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Báo giá {{quote.number}}</title>
+<style>
+  @page { size: A4; margin: 8mm 10mm 8mm 10mm; }
+  * { box-sizing: border-box; }
+  body { font-family: {{{opt.font_family}}}; font-size: {{opt.font_size}}; color: {{opt.text_color}}; margin: 0; line-height: 1.28; }
+  @media screen { body { width: 210mm; padding: 10mm; background: #fff; } }
+  .head { display: flex; align-items: center; gap: 14px; }
+  .head .logo { height: {{opt.logo_height}}; width: auto; flex: none; }
+  .head .co { flex: 1; text-align: center; }
+  .head .co .name { font-family: Calibri, Arial, sans-serif; font-weight: bold; font-size: 19pt; color: {{opt.primary_color}}; line-height: 1.15; }
+  .head .co .line { font-size: 11pt; }
+  .cust { border: 1.3px solid {{opt.accent_color}}; border-radius: 12px; padding: 6px 14px; margin: 8px 0 6px; font-size: 11.5pt; display: grid; grid-template-columns: 1fr auto; gap: 0 20px; }
+  .cust .full { grid-column: 1 / -1; font-weight: bold; }
+  .meta { font-size: 10pt; color: #555; text-align: right; margin-bottom: 4px; }
+  .intro { font-style: italic; font-size: 11.5pt; margin: 4px 0 2px; }
+  .sec { font-weight: bold; font-size: 14pt; color: {{opt.section_color}}; margin: 6px 0 3px; }
+  table.items { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  table.items th { background: {{opt.header_bg}}; font-weight: bold; text-align: center; vertical-align: middle; }
+  table.items th, table.items td { border: 1px solid #555; padding: 3px 5px; vertical-align: middle; }
+  table.items tr { page-break-inside: avoid; }
+  td.c { text-align: center; } td.r { text-align: right; white-space: nowrap; }
+  td.nm { font-weight: bold; }
+  .spec { font-weight: normal; font-size: 9.5pt; font-style: italic; color: #333; }
+  .tot td { font-weight: bold; font-size: 11pt; }
+  .tot td.lbl { text-align: right; }
+  .grand td { font-size: 12pt; color: {{opt.primary_color}}; }
+  .words { font-style: italic; margin: 4px 0 0; }
+  .terms { font-size: 11pt; margin-top: 2px; }
+  .terms p { margin: 1px 0; }
+  .terms b { font-weight: bold; }
+  table.sign { width: 100%; margin-top: 10px; page-break-inside: avoid; font-size: 11.5pt; }
+  table.sign td { width: 50%; text-align: center; vertical-align: top; }
+  .sign .space { height: 20mm; position: relative; }
+  .sign .space img.stamp { position: absolute; left: 50%; top: 50%; height: 30mm; transform: translate(-80%, -50%); opacity: .92; }
+  .sign .space img.sig { position: relative; height: 20mm; margin-top: 3mm; }
+  .notes { font-size: 11pt; margin-top: 8px; }
+  {{{opt.custom_css}}}
+</style></head>
+<body>
+<div class="head">
+  {{#company.has_logo}}<img class="logo" src="{{{company.logo}}}" alt="logo">{{/company.has_logo}}
+  <div class="co">
+    <div class="name">{{opt.header_company_name}}{{^opt.header_company_name}}{{company.name}}{{/opt.header_company_name}}</div>
+    <div class="line">{{company.address}}</div>
+    <div class="line">{{#company.phone}}ĐT: {{company.phone}}{{/company.phone}}{{#company.email}} · E-mail: {{company.email}}{{/company.email}}{{#company.tax_code}} · MST: {{company.tax_code}}{{/company.tax_code}}</div>
+  </div>
+</div>
+
+<div class="cust">
+  <div class="full">Kính gửi: {{customer.company}}{{^customer.company}}{{customer.name}}{{/customer.company}}</div>
+  {{#customer.company}}<div>Người liên hệ: {{customer.name}}</div><div></div>{{/customer.company}}
+  <div>Địa chỉ: {{customer.address}}</div><div>Số: <b>{{quote.number}}</b></div>
+  <div>Điện thoại: {{customer.phone}}</div><div>{{quote.date_words}}</div>
+</div>
+
+<div class="intro">{{opt.intro_text}}</div>
+
+<div class="sec">A. BÁO GIÁ</div>
+<table class="items">
+  <thead><tr>
+    <th style="width:8mm">STT</th><th>Tên thiết bị</th>
+    <th style="width:16mm">Số lượng</th><th style="width:28mm">{{#has_vat}}Giá chưa Thuế (VNĐ){{/has_vat}}{{^has_vat}}Đơn giá (VNĐ){{/has_vat}}</th><th style="width:30mm">Thành tiền (VND)</th>
+  </tr></thead>
+  <tbody>
+  {{#items}}<tr>
+    <td class="c">{{index}}</td>
+    <td class="nm">{{name}}{{#opt.show_code}}{{#code}} <span style="font-weight:normal;font-size:9pt;color:#555">({{code}})</span>{{/code}}{{/opt.show_code}}{{#has_detail}}<div class="spec">{{{description_html}}}{{#has_attrs}}{{#has_description}}<br>{{/has_description}}{{#attrs}}- {{label}}: {{value}}{{^last}}<br>{{/last}}{{/attrs}}{{/has_attrs}}{{#opt.show_specs}}{{#has_specs}}<br>{{{specs_html}}}{{/has_specs}}{{/opt.show_specs}}</div>{{/has_detail}}</td>
+    <td class="c">{{qty_fmt}}{{#opt.show_unit}}{{#unit}} {{unit}}{{/unit}}{{/opt.show_unit}}</td>
+    <td class="r">{{#is_free}}Tặng{{/is_free}}{{^is_free}}{{unit_price_fmt}}{{/is_free}}</td>
+    <td class="r">{{#is_free}}0{{/is_free}}{{^is_free}}{{amount_fmt}}{{/is_free}}</td>
+  </tr>{{/items}}
+  {{#has_discount}}<tr class="tot"><td colspan="4" class="lbl">Chiết khấu</td><td class="r">- {{discount}}</td></tr>{{/has_discount}}
+  {{#has_vat}}
+  <tr class="tot"><td colspan="4" class="lbl">Tổng giá chưa bao gồm thuế VAT {{vat_percent}}%</td><td class="r">{{after_discount}}</td></tr>
+  <tr class="tot"><td colspan="4" class="lbl">VAT {{vat_percent}}%</td><td class="r">{{vat_amount}}</td></tr>
+  <tr class="tot grand"><td colspan="4" class="lbl">Tổng giá gồm thuế VAT {{vat_percent}}%</td><td class="r">{{total}}</td></tr>
+  {{/has_vat}}
+  {{^has_vat}}<tr class="tot grand"><td colspan="4" class="lbl">TỔNG CỘNG</td><td class="r">{{total}}</td></tr>{{/has_vat}}
+  </tbody>
+</table>
+{{#opt.show_total_words}}<p class="words">Bằng chữ: <b>{{total_words}}.</b></p>{{/opt.show_total_words}}
+
+<div class="sec">B. Điều khoản thương mại</div>
+<div class="terms">
+  {{#terms_raw.payment_terms}}<p><b>1. Thanh toán:</b> {{terms_raw.payment_terms}}</p>{{/terms_raw.payment_terms}}
+  {{#terms_raw.delivery_terms}}<p><b>2. Giao hàng:</b> {{terms_raw.delivery_terms}}</p>{{/terms_raw.delivery_terms}}
+  {{#terms_raw.warranty_terms}}<p><b>3. Bảo hành:</b> {{terms_raw.warranty_terms}}</p>{{/terms_raw.warranty_terms}}
+  <p><b>4. Dịch vụ:</b> {{terms_raw.other_terms}}</p>
+  {{#opt.show_bank}}{{#company.has_bank}}<p><b>5. Thông tin tài khoản:</b><br>{{{company.bank_html}}}</p>{{/company.has_bank}}{{/opt.show_bank}}
+  <p><b>6. Thời hạn báo giá:</b> {{quote.validity_days}} ngày từ ngày gửi báo giá</p>
+</div>
+{{#quote.has_notes}}{{#opt.show_notes}}<div class="notes">{{{quote.notes_html}}}</div>{{/opt.show_notes}}{{/quote.has_notes}}
+
+{{#opt.show_signature}}
+<table class="sign">
+  <tr><td><b>Đại diện công ty Tin học Viettech</b><br><i>(Ký tên &amp; đóng dấu)</i></td><td><b>Xác nhận đặt hàng</b><br><i>(Ký tên &amp; đóng dấu)</i></td></tr>
+  <tr><td class="space">{{#assets.con_dau}}<img class="stamp" src="{{{assets.con_dau}}}" alt="">{{/assets.con_dau}}{{#assets.chu_ky}}<img class="sig" src="{{{assets.chu_ky}}}" alt="">{{/assets.chu_ky}}</td><td class="space"></td></tr>
+  <tr><td><b>{{company.signer_name}}</b><br>{{company.signer_title}}</td><td></td></tr>
+</table>
+{{/opt.show_signature}}
+</body></html>

@@ -1,0 +1,19 @@
+# docker compose up -d                      → SQLite (dữ liệu ở ./data)
+# docker compose --profile postgres up -d   → kèm PostgreSQL riêng; bỏ comment DB_* bên dưới
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports: ["3950:3950"]
+    volumes: ["./data:/app/data"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      PORT: 3950
+      # DB_CLIENT: postgres
+      # DATABASE_URL: postgres://quote:quote@db:5432/quote
+  db:
+    image: postgres:17
+    profiles: ["postgres"]
+    restart: unless-stopped
+    environment: { POSTGRES_USER: quote, POSTGRES_PASSWORD: quote, POSTGRES_DB: quote }
+    volumes: ["./data/pg:/var/lib/postgresql/data"]

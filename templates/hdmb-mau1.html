@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Hợp đồng {{contract.number}}</title>
+<style>
+  @page { size: A4; margin: {{opt.margin_top}} {{opt.margin_right}} {{opt.margin_bottom}} {{opt.margin_left}}; }
+  body { font-family: {{{opt.font_family}}}; font-size: {{opt.font_size}}; line-height: {{opt.line_height}}; color: {{opt.text_color}}; margin: 0; }
+  @media screen { body { width: 210mm; padding: {{opt.margin_top}} {{opt.margin_right}} {{opt.margin_bottom}} {{opt.margin_left}}; box-sizing: border-box; background: #fff; } }
+  p { margin: 0 0 4pt; text-align: justify; }
+  .c { text-align: center; } .r { text-align: right; } .b { font-weight: bold; } .i { font-style: italic; } .u { text-decoration: underline; }
+  .head { position: relative; }
+  .head .logo { position: absolute; left: 0; top: 0; height: {{opt.logo_height}}; }
+  .nation { text-align: center; font-weight: bold; margin: 0; }
+  .title { text-align: center; font-weight: bold; font-size: {{opt.title_size}}; margin: 14pt 0 2pt; }
+  .num { text-align: center; margin: 0 0 10pt; }
+  table.info { width: 100%; border-collapse: collapse; margin: 0 0 6pt; }
+  table.info td { padding: 1pt 0; vertical-align: top; }
+  table.info td.l { width: 33mm; white-space: nowrap; }
+  table.info td.k { width: 4mm; }
+  .half { display: inline-block; min-width: 52%; }
+  .art { font-weight: bold; margin: 8pt 0 3pt; text-align: left; }
+  .sub { font-weight: bold; margin: 3pt 0 2pt; }
+  table.items { width: 100%; border-collapse: collapse; font-size: {{opt.table_font_size}}; margin: 4pt 0 6pt; }
+  table.items th, table.items td { border: 1px solid #000; padding: 3pt 5pt; vertical-align: middle; }
+  table.items th { font-weight: bold; text-align: center; }
+  table.items tr { page-break-inside: avoid; }
+  .desc { font-size: 0.85em; font-style: italic; }
+  table.sign { width: 100%; margin-top: 16pt; page-break-inside: avoid; }
+  table.sign td { width: 50%; text-align: center; vertical-align: top; }
+  .space { height: {{opt.signature_space}}; position: relative; }
+  .space .stamp { position: absolute; left: 50%; top: 50%; height: 32mm; transform: translate(-85%, -50%); opacity: .92; }
+  .space .sig { position: relative; height: 20mm; margin-top: 3mm; }
+  .footer { margin-top: 14pt; font-size: 0.85em; text-align: center; }
+  {{{opt.custom_css}}}
+</style></head>
+<body>
+<div class="head">
+{{#opt.show_logo}}{{#has_logo}}<img class="logo" src="{{{logo}}}" alt="">{{/has_logo}}{{/opt.show_logo}}
+<p class="nation">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+<p class="nation"><span class="u">Độc lập - Tự do - Hạnh phúc</span></p>
+</div>
+
+<p class="title">{{opt.title_text}}</p>
+<p class="num">Hợp đồng số: {{contract.number}}</p>
+
+<p class="i">Căn cứ Bộ luật Dân sự số 91/2015/QH13 ngày 24/11/2015 và Luật Thương mại số 36/2005/QH11 ngày 14/06/2005 của Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam;</p>
+<p class="i">Căn cứ nhu cầu và khả năng của hai bên.</p>
+<p>Hôm nay, ngày {{contract.day}} tháng {{contract.month}} năm {{contract.year}}, chúng tôi gồm có:</p>
+
+<p class="b" style="margin-top:6pt">BÊN BÁN (BÊN A): {{seller.name}}</p>
+<table class="info">
+  <tr><td class="l">Địa chỉ</td><td class="k">:</td><td>{{seller.address}}</td></tr>
+  <tr><td class="l">Điện thoại</td><td class="k">:</td><td><span class="half">{{seller.phone}}</span>Fax: {{seller.fax}}</td></tr>
+  <tr><td class="l">Đại diện</td><td class="k">:</td><td><span class="half">{{seller.signer_full}}</span>Chức vụ: {{seller.signer_title}}</td></tr>
+  <tr><td class="l">Mã số thuế</td><td class="k">:</td><td>{{seller.tax_code}}</td></tr>
+  <tr><td class="l">Số tài khoản</td><td class="k">:</td><td><span class="half">{{seller.bank_account}}</span>{{seller.bank_short}}</td></tr>
+</table>
+
+<p class="b">BÊN MUA (BÊN B): {{buyer.name}}</p>
+<table class="info">
+  <tr><td class="l">Địa chỉ</td><td class="k">:</td><td>{{buyer.address}}</td></tr>
+  {{#opt.show_buyer_phone}}{{#buyer.has_phone}}<tr><td class="l">Điện thoại</td><td class="k">:</td><td>{{buyer.phone}}</td></tr>{{/buyer.has_phone}}{{/opt.show_buyer_phone}}
+  <tr><td class="l">Đại diện</td><td class="k">:</td><td><span class="half">{{buyer.rep_full}}</span>Chức vụ: {{buyer.position}}</td></tr>
+  <tr><td class="l">Mã số thuế</td><td class="k">:</td><td>{{buyer.tax_code}}</td></tr>
+  {{#buyer.has_account}}<tr><td class="l">Số tài khoản</td><td class="k">:</td><td>{{buyer.account}}</td></tr>{{/buyer.has_account}}
+</table>
+
+<p>Sau khi trao đổi, bàn bạc, xem xét khả năng và nhu cầu, hai bên thống nhất ký hợp đồng mua bán theo các điều khoản sau đây:</p>
+
+<p class="art">ĐIỀU 1: NỘI DUNG HỢP ĐỒNG</p>
+<p>Bên A đồng ý cung cấp cho Bên B hàng hóa với số lượng, trị giá như sau:</p>
+<table class="items">
+  <thead><tr><th style="width:9mm">STT</th><th>Tên hàng hóa, dịch vụ</th><th style="width:15mm">ĐVT</th><th style="width:17mm">Số lượng</th><th style="width:27mm">Đơn giá</th><th style="width:31mm">Thành tiền</th></tr></thead>
+  <tbody>
+  {{#items}}<tr><td class="c">{{index}}</td><td>{{name}}{{#opt.show_description}}{{#has_description}}<div class="desc">{{{description_html}}}</div>{{/has_description}}{{/opt.show_description}}</td><td class="c">{{unit}}</td><td class="c">{{qty_fmt}}</td><td class="r">{{unit_price_fmt}}</td><td class="r">{{amount_fmt}}</td></tr>{{/items}}
+  {{^items}}<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>{{/items}}
+  <tr><td></td><td colspan="4" class="b">Cộng tiền hàng</td><td class="r b">{{subtotal}}</td></tr>
+  <tr><td></td><td colspan="2" class="b">Thuế suất GTGT</td><td class="c b">{{vat_percent}}%</td><td class="b" style="white-space:nowrap">Tiền thuế GTGT</td><td class="r b">{{vat_amount}}</td></tr>
+  <tr><td></td><td colspan="4" class="b">Tổng tiền thanh toán</td><td class="r b">{{total}}</td></tr>
+  {{#opt.show_total_words}}<tr><td colspan="6" class="i">Số tiền viết bằng chữ: <b>{{total_words}}./.</b></td></tr>{{/opt.show_total_words}}
+  </tbody>
+</table>
+
+<p class="art">ĐIỀU 2: CHẤT LƯỢNG VÀ NGUỒN GỐC</p>
+<p>Hàng hóa Bên A giao cho Bên B cam kết là hàng mới 100%, nguyên đai, nguyên kiện, đúng chủng loại, xuất xứ, chất lượng theo tiêu chuẩn của nhà sản xuất.</p>
+
+<p class="art">ĐIỀU 3: PHƯƠNG THỨC GIAO NHẬN &amp; LẮP ĐẶT</p>
+<p>Bên A chịu trách nhiệm giao hàng cho Bên B tại: {{contract.delivery_place}}.</p>
+<p>Bên B tạo mọi điều kiện thuận lợi cho Bên A trong việc giao hàng, lắp đặt và nghiệm thu ngay tại thời điểm giao hàng.</p>
+
+<p class="art">ĐIỀU 4: ĐIỀU KHOẢN THANH TOÁN</p>
+<p>Bên B thanh toán 100% giá trị hợp đồng trong vòng {{contract.payment_days}} ngày sau khi kiểm tra và nhận đủ hàng, ký biên bản nghiệm thu và nhận hóa đơn GTGT.</p>
+<p>Trường hợp có phát sinh vật tư lắp đặt ngoài định mức theo chính sách bán hàng của Bên A hoặc phát sinh khác sau khi lắp đặt, Bên B thanh toán 100% tiền phát sinh này bằng tiền mặt ngay sau khi Bên A hoàn tất nghiệm thu thực tế.</p>
+
+<p class="art">ĐIỀU 5: GIẢI QUYẾT TRANH CHẤP VÀ HIỆU LỰC HỢP ĐỒNG</p>
+<p>Hai bên cam kết thực hiện nghiêm túc các điều khoản trên, không được đơn phương thay đổi hoặc hủy bỏ hợp đồng. Trường hợp có tranh chấp, hai bên cùng nhau thương lượng giải quyết trên tinh thần hòa giải; việc giải quyết phải được lập thành văn bản và là phần không tách rời của hợp đồng này. Nếu không thương lượng được, tranh chấp sẽ được đưa ra Tòa án có thẩm quyền giải quyết.</p>
+<p>Các vấn đề khác không được ghi trong hợp đồng này sẽ được hai bên thực hiện theo quy định hiện hành của Nhà nước.</p>
+<p>Hợp đồng có hiệu lực kể từ ngày ký. Khi hai bên hoàn thành đầy đủ nghĩa vụ theo thỏa thuận, hợp đồng xem như đã được thanh lý. Mọi bổ sung, điều chỉnh hợp đồng phải được hai bên đồng ý bằng biên bản bổ sung hoặc phụ lục hợp đồng và là phần không tách rời của hợp đồng này.</p>
+<p>Hợp đồng được lập thành 02 bản, Bên A giữ 01 bản, Bên B giữ 01 bản, có giá trị pháp lý như nhau.</p>
+{{#extra_terms_html}}<p>{{{extra_terms_html}}}</p>{{/extra_terms_html}}
+
+<table class="sign">
+  <tr><td class="b">ĐẠI DIỆN BÊN A</td><td class="b">ĐẠI DIỆN BÊN B</td></tr>
+  <tr><td class="space">{{#opt.show_stamp}}{{#assets.con_dau}}<img class="stamp" src="{{{assets.con_dau}}}" alt="">{{/assets.con_dau}}{{/opt.show_stamp}}{{#opt.show_signature_image}}{{#assets.chu_ky}}<img class="sig" src="{{{assets.chu_ky}}}" alt="">{{/assets.chu_ky}}{{/opt.show_signature_image}}</td><td class="space"></td></tr>
+  <tr><td class="b">{{seller.signer_full}}</td><td class="b">{{#buyer.rep_upper}}{{buyer.rep_full}}{{/buyer.rep_upper}}</td></tr>
+</table>
+{{#footer_html}}<div class="footer">{{{footer_html}}}</div>{{/footer_html}}
+</body></html>

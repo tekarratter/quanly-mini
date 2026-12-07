@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo giá {{quote.number}}</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  :root { --p: {{opt.primary_color}}; --a: {{opt.accent_color}}; }
+  body { font-family: {{{opt.font_family}}}; font-size: {{opt.font_size}}; color: {{opt.text_color}}; margin: 0; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--p); padding-bottom: 12px; }
+  .brand { display: flex; gap: 14px; align-items: center; }
+  .brand img { max-height: {{opt.logo_height}}; max-width: 200px; }
+  .brand h1 { font-size: 17px; margin: 0 0 4px; color: var(--p); text-transform: uppercase; }
+  .brand div { line-height: 1.5; color: #4b5563; font-size: 11.5px; }
+  .meta { text-align: right; font-size: 11.5px; line-height: 1.6; }
+  .title { text-align: center; margin: 18px 0 4px; font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+  .subtitle { text-align: center; color: #6b7280; margin-bottom: 14px; }
+  .box { border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+  .box b { color: #374151; display: inline-block; min-width: 82px; }
+  table.items { width: 100%; border-collapse: collapse; }
+  table.items th { background: var(--p); color: #fff; padding: 7px 6px; font-weight: 600; font-size: 11.5px; }
+  table.items td { border-bottom: 1px solid #e5e7eb; padding: 7px 6px; vertical-align: top; }
+  table.items tr:nth-child(even) td { background: var(--a); }
+  .num { text-align: right; white-space: nowrap; }
+  .c { text-align: center; }
+  .desc { color: #6b7280; font-size: 11px; margin-top: 2px; }
+  .specs { color: #4b5563; font-size: 10.5px; margin-top: 4px; border-left: 2px solid var(--p); padding-left: 6px; }
+  .code { color: #9ca3af; font-size: 10.5px; }
+  .thumb { max-width: 70px; max-height: 70px; border-radius: 4px; }
+  .totals { margin-left: auto; width: 46%; margin-top: 10px; border-collapse: collapse; }
+  .totals td { padding: 5px 6px; }
+  .totals tr.grand td { border-top: 2px solid var(--p); font-weight: 700; font-size: 14px; color: var(--p); }
+  .words { text-align: right; font-style: italic; color: #4b5563; margin-top: 4px; }
+  h3 { font-size: 13px; color: var(--p); margin: 18px 0 6px; text-transform: uppercase; }
+  .kv td { padding: 3px 8px 3px 0; vertical-align: top; }
+  .kv td:first-child { font-weight: 600; white-space: nowrap; width: 130px; }
+  .sign { display: flex; justify-content: space-between; margin-top: 28px; text-align: center; page-break-inside: avoid; }
+  .sign > div { width: 45%; }
+  .sign .space { height: 70px; display: flex; align-items: center; justify-content: center; }
+  .sign .space img { max-height: 80px; }
+  .footer { margin-top: 24px; text-align: center; color: #6b7280; font-size: 10.5px; border-top: 1px solid #e5e7eb; padding-top: 6px; }
+  tr { page-break-inside: avoid; }
+  {{{opt.custom_css}}}
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="brand">
+      {{#company.has_logo}}<img src="{{{company.logo}}}" alt="logo">{{/company.has_logo}}
+      <div>
+        <h1>{{company.name}}</h1>
+        {{#company.address}}<div>{{company.address}}</div>{{/company.address}}
+        <div>{{#company.phone}}ĐT: {{company.phone}}{{/company.phone}} {{#company.email}}· {{company.email}}{{/company.email}}</div>
+        {{#company.website}}<div>{{company.website}}</div>{{/company.website}}
+        {{#company.tax_code}}<div>MST: {{company.tax_code}}</div>{{/company.tax_code}}
+      </div>
+    </div>
+    <div class="meta">
+      <div>Số: <b>{{quote.number}}</b></div>
+      <div>Ngày: {{quote.date}}</div>
+      <div>Hiệu lực đến: {{quote.valid_until}}</div>
+    </div>
+  </div>
+
+  <div class="title">{{opt.title_text}}</div>
+  {{#quote.title}}<div class="subtitle">{{quote.title}}</div>{{/quote.title}}
+
+  {{#opt.show_customer_box}}
+  <div class="box">
+    <div><b>Kính gửi:</b> {{customer.name}}</div>
+    <div><b>Điện thoại:</b> {{customer.phone}}</div>
+    {{#customer.company}}<div><b>Công ty:</b> {{customer.company}}</div>{{/customer.company}}
+    {{#customer.email}}<div><b>Email:</b> {{customer.email}}</div>{{/customer.email}}
+    {{#customer.address}}<div style="grid-column: span 2"><b>Địa chỉ:</b> {{customer.address}}</div>{{/customer.address}}
+    {{#opt.show_extra}}{{#extra_list}}<div><b>{{key}}:</b> {{value}}</div>{{/extra_list}}{{/opt.show_extra}}
+  </div>
+  {{/opt.show_customer_box}}
+
+  <p>{{#intro_html}}{{{intro_html}}}{{/intro_html}}{{^intro_html}}{{company.name}} trân trọng gửi tới Quý khách bảng báo giá như sau:{{/intro_html}}</p>
+
+  <table class="items">
+    <thead>
+      <tr>
+        <th style="width:32px">STT</th>
+        {{#opt.show_images}}<th style="width:80px">Hình</th>{{/opt.show_images}}
+        <th>Hạng mục</th>
+        {{#opt.show_unit}}<th style="width:50px">ĐVT</th>{{/opt.show_unit}}
+        <th style="width:70px">SL{{#opt.show_size}} / KT{{/opt.show_size}}</th>
+        <th style="width:100px">Đơn giá</th>
+        <th style="width:110px">Thành tiền</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#items}}
+      <tr>
+        <td class="c">{{index}}</td>
+        {{#opt.show_images}}<td>{{#has_image}}<img class="thumb" src="{{{image}}}">{{/has_image}}</td>{{/opt.show_images}}
+        <td><b>{{name}}</b> {{#opt.show_code}}{{#code}}<span class="code">({{code}})</span>{{/code}}{{/opt.show_code}}
+          {{#opt.show_description}}{{#has_description}}<div class="desc">{{{description_html}}}</div>{{/has_description}}{{/opt.show_description}}
+          {{#opt.show_attrs}}{{#has_attrs}}<div class="desc">{{#attrs}}{{label}}: {{value}}{{^last}} · {{/last}}{{/attrs}}</div>{{/has_attrs}}{{/opt.show_attrs}}
+          {{#opt.show_specs}}{{#has_specs}}<div class="specs">{{{specs_html}}}</div>{{/has_specs}}{{/opt.show_specs}}</td>
+        {{#opt.show_unit}}<td class="c">{{unit}}</td>{{/opt.show_unit}}
+        <td class="c">{{qty_fmt}}{{#opt.show_size}}{{#has_size}}<div class="desc">{{size}}</div>{{/has_size}}{{/opt.show_size}}</td>
+        <td class="num">{{unit_price_fmt}}</td>
+        <td class="num">{{amount_fmt}}</td>
+      </tr>
+      {{/items}}
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr><td>Cộng tiền hàng</td><td class="num">{{subtotal}} {{currency}}</td></tr>
+    {{#has_discount}}<tr><td>Chiết khấu</td><td class="num">- {{discount}} {{currency}}</td></tr>{{/has_discount}}
+    {{#has_vat}}<tr><td>Thuế VAT ({{vat_percent}}%)</td><td class="num">{{vat_amount}} {{currency}}</td></tr>{{/has_vat}}
+    <tr class="grand"><td>TỔNG CỘNG</td><td class="num">{{total}} {{currency}}</td></tr>
+  </table>
+  {{#opt.show_total_words}}<div class="words">Bằng chữ: {{total_words}}</div>{{/opt.show_total_words}}
+
+  {{#has_terms}}
+  <h3>Điều khoản</h3>
+  <table class="kv">
+    {{#terms}}<tr><td>{{label}}:</td><td>{{{text_html}}}</td></tr>{{/terms}}
+  </table>
+  {{/has_terms}}
+
+  {{#quote.has_notes}}<h3>Ghi chú</h3><div>{{{quote.notes_html}}}</div>{{/quote.has_notes}}
+
+  {{#opt.show_bank}}{{#company.has_bank}}<h3>Thông tin thanh toán</h3><div>{{{company.bank_html}}}</div>{{/company.has_bank}}{{/opt.show_bank}}
+
+  {{#opt.show_signature}}
+  <div class="sign">
+    <div><b>XÁC NHẬN CỦA KHÁCH HÀNG</b><div class="space"></div></div>
+    <div><b>{{company.name}}</b><div>{{company.signer_title}}</div>
+      <div class="space">{{#assets.chu_ky}}<img src="{{{assets.chu_ky}}}">{{/assets.chu_ky}}{{#assets.con_dau}}<img src="{{{assets.con_dau}}}">{{/assets.con_dau}}</div>
+      <b>{{company.signer_name}}</b></div>
+  </div>
+  {{/opt.show_signature}}
+
+  {{#footer_html}}<div class="footer">{{{footer_html}}}</div>{{/footer_html}}
+</body>
+</html>

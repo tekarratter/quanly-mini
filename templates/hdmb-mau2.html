@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Hợp đồng {{contract.number}}</title>
+<style>
+  @page { size: A4; margin: {{opt.margin_top}} {{opt.margin_right}} {{opt.margin_bottom}} {{opt.margin_left}}; }
+  body { font-family: {{{opt.font_family}}}; font-size: {{opt.font_size}}; line-height: {{opt.line_height}}; color: {{opt.text_color}}; margin: 0; }
+  @media screen { body { width: 210mm; padding: {{opt.margin_top}} {{opt.margin_right}} {{opt.margin_bottom}} {{opt.margin_left}}; box-sizing: border-box; background: #fff; } }
+  p { margin: 0 0 4pt; text-align: justify; }
+  .c { text-align: center; } .r { text-align: right; } .b { font-weight: bold; } .i { font-style: italic; } .u { text-decoration: underline; }
+  .head { position: relative; }
+  .head .logo { position: absolute; left: 0; top: 0; height: {{opt.logo_height}}; }
+  .nation { text-align: center; font-weight: bold; margin: 0; }
+  .title { text-align: center; font-weight: bold; font-size: {{opt.title_size}}; margin: 14pt 0 2pt; }
+  .num { text-align: center; margin: 0 0 10pt; }
+  table.info { width: 100%; border-collapse: collapse; margin: 0 0 6pt; }
+  table.info td { padding: 1pt 0; vertical-align: top; }
+  table.info td.l { width: 38mm; white-space: nowrap; }
+  table.info td.k { width: 4mm; }
+  .half { display: inline-block; min-width: 52%; }
+  .art { font-weight: bold; margin: 8pt 0 3pt; text-align: left; }
+  .sub { font-weight: bold; margin: 3pt 0 2pt; }
+  table.items { width: 100%; border-collapse: collapse; font-size: {{opt.table_font_size}}; margin: 4pt 0 6pt; }
+  table.items th, table.items td { border: 1px solid #000; padding: 3pt 5pt; vertical-align: middle; }
+  table.items th { font-weight: bold; text-align: center; }
+  table.items tr { page-break-inside: avoid; }
+  .desc { font-size: 0.85em; font-style: italic; }
+  table.sign { width: 100%; margin-top: 16pt; page-break-inside: avoid; }
+  table.sign td { width: 50%; text-align: center; vertical-align: top; }
+  .space { height: {{opt.signature_space}}; position: relative; }
+  .space .stamp { position: absolute; left: 50%; top: 50%; height: 32mm; transform: translate(-85%, -50%); opacity: .92; }
+  .space .sig { position: relative; height: 20mm; margin-top: 3mm; }
+  .footer { margin-top: 14pt; font-size: 0.85em; text-align: center; }
+  {{{opt.custom_css}}}
+</style></head>
+<body>
+<div class="head">
+{{#opt.show_logo}}{{#has_logo}}<img class="logo" src="{{{logo}}}" alt="">{{/has_logo}}{{/opt.show_logo}}
+<p class="nation">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+<p class="nation"><span class="u">Độc lập - Tự do - Hạnh phúc</span></p>
+</div>
+
+<p class="title">{{opt.title_text}}</p>
+<p class="num">Số: {{contract.number}}</p>
+
+<p class="i">- Căn cứ Luật Thương mại số 36/2005/QH11 được Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam thông qua ngày 14/06/2005, hiệu lực thi hành từ ngày 01/01/2006.</p>
+<p class="i">- Căn cứ Bộ luật Dân sự số 91/2015/QH13 được Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam khóa XIII, kỳ họp thứ 10 thông qua ngày 24/11/2015.</p>
+<p class="i">- Căn cứ vào nhu cầu và thỏa thuận giữa hai bên.</p>
+<p>Hôm nay, ngày {{contract.day}} tháng {{contract.month}} năm {{contract.year}}, chúng tôi gồm có:</p>
+
+<p class="b" style="margin-top:6pt">BÊN MUA (BÊN A): {{buyer.name}}</p>
+<table class="info">
+  <tr><td class="l">Địa chỉ</td><td class="k">:</td><td>{{buyer.address}}</td></tr>
+  <tr><td class="l">Người đại diện</td><td class="k">:</td><td><span class="half">{{buyer.rep_full}}</span>Chức vụ: {{buyer.position}}</td></tr>
+  <tr><td class="l">Mã số thuế</td><td class="k">:</td><td>{{buyer.tax_code}}</td></tr>
+  {{#opt.show_buyer_phone}}<tr><td class="l">Điện thoại</td><td class="k">:</td><td>{{buyer.phone}}</td></tr>{{/opt.show_buyer_phone}}
+  {{#buyer.has_account}}<tr><td class="l">Số tài khoản</td><td class="k">:</td><td>{{buyer.account}}</td></tr>{{/buyer.has_account}}
+</table>
+
+<p class="b">BÊN BÁN (BÊN B): {{seller.name}}</p>
+<table class="info">
+  <tr><td class="l">Địa chỉ</td><td class="k">:</td><td>{{seller.address}}</td></tr>
+  <tr><td class="l">Điện thoại</td><td class="k">:</td><td>{{seller.phone}}</td></tr>
+  <tr><td class="l">Đại diện</td><td class="k">:</td><td><span class="half">{{seller.signer_full}}</span>Chức vụ: {{seller.signer_title}}</td></tr>
+  <tr><td class="l">Mã số thuế</td><td class="k">:</td><td>{{seller.tax_code}}</td></tr>
+  <tr><td class="l">Số tài khoản</td><td class="k">:</td><td><span class="half">{{seller.bank_account}}</span>{{seller.bank_short}}</td></tr>
+</table>
+
+<p>Sau khi bàn bạc, hai bên cùng thỏa thuận ký kết bản hợp đồng với các điều khoản sau:</p>
+
+<p class="art">ĐIỀU I: NỘI DUNG CÔNG VIỆC</p>
+<p>- Bên A đồng ý mua và Bên B đồng ý bán {{contract.goods_desc}} (gọi chung là hàng hóa) theo khối lượng và quy cách như sau:</p>
+<table class="items">
+  <thead><tr><th style="width:9mm">STT</th><th>Nội dung công việc</th><th style="width:17mm">Số lượng</th><th style="width:15mm">ĐVT</th><th style="width:27mm">Đơn giá</th><th style="width:31mm">Thành tiền</th></tr></thead>
+  <tbody>
+  {{#items}}<tr><td class="c">{{index}}</td><td>{{name}}{{#opt.show_description}}{{#has_description}}<div class="desc">{{{description_html}}}</div>{{/has_description}}{{/opt.show_description}}</td><td class="c">{{qty_fmt}}</td><td class="c">{{unit}}</td><td class="r">{{unit_price_fmt}}</td><td class="r">{{amount_fmt}}</td></tr>{{/items}}
+  {{^items}}<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>{{/items}}
+  <tr><td colspan="5" class="c b">TỔNG CỘNG (ĐÃ BAO GỒM THUẾ GTGT {{vat_percent}}%)</td><td class="r b">{{total}}</td></tr>
+  {{#opt.show_total_words}}<tr><td colspan="6" class="i">Bằng chữ: <b>{{total_words}}./.</b></td></tr>{{/opt.show_total_words}}
+  </tbody>
+</table>
+
+<p class="art">ĐIỀU II: GIÁ TRỊ HỢP ĐỒNG VÀ PHƯƠNG THỨC THANH TOÁN</p>
+<p>- Tổng giá trị hợp đồng: <b>{{total}} VNĐ</b> (Bằng chữ: <i>{{total_words}}.</i>). Giá đã bao gồm thuế GTGT {{vat_percent}}% và chi phí vận chuyển.</p>
+<p class="sub">1. Phương thức thanh toán:</p>
+<p>- Bên A thanh toán 100% tổng giá trị hợp đồng trong vòng {{contract.payment_days}} ngày sau khi kiểm tra và nhận đủ hàng hóa, ký biên bản nghiệm thu và nhận hóa đơn GTGT.</p>
+<p class="sub">2. Chứng từ thanh toán:</p>
+<p>- Hóa đơn GTGT hợp lệ.</p>
+<p>- Phiếu xuất kho.</p>
+<p>- Biên bản giao nhận hàng hóa.</p>
+<p>- CO/CQ (sau 10-14 ngày kể từ ngày nhận hàng).</p>
+<p>- Giấy đề nghị thanh toán.</p>
+<p class="sub">3. Thông tin tài khoản:</p>
+<p>+ Chủ tài khoản: {{seller.name}}</p>
+<p>+ Số tài khoản: {{seller.bank_account_plain}} tại {{seller.bank_full}}</p>
+<p>- Đồng tiền thanh toán: VNĐ (tiền đồng Việt Nam).</p>
+
+<p class="art">ĐIỀU III: THỜI GIAN THỰC HIỆN HỢP ĐỒNG VÀ BẢO HÀNH</p>
+<p>- Thời gian giao hàng: trong vòng {{contract.delivery_days}} ngày làm việc kể từ ngày hai bên ký kết hợp đồng.</p>
+{{#contract.has_delivery_place}}<p>- Địa điểm giao hàng: {{contract.delivery_place}}.</p>{{/contract.has_delivery_place}}
+<p>- Thời gian bảo hành: Bên B chịu trách nhiệm bảo hành trong vòng {{contract.warranty_months}} tháng đối với {{contract.warranty_subject}} kể từ ngày ký Biên bản bàn giao đối với các trường hợp lỗi của nhà sản xuất. Không bảo hành trong trường hợp rách tem bảo hành, côn trùng cắn, sét đánh, thiên tai, hỏa hoạn, khủng bố hay vận hành sai quy trình kỹ thuật. Trong trường hợp có lỗi phát sinh trong quá trình sử dụng, Bên A gửi sản phẩm về phòng bảo hành {{seller.name}}. Trường hợp phải gửi sản phẩm đến hãng bảo hành thì mỗi bên sẽ chịu 50% chi phí vận chuyển.</p>
+
+<p class="art">ĐIỀU IV: QUYỀN VÀ TRÁCH NHIỆM HAI BÊN</p>
+<p class="sub">1. Quyền và trách nhiệm Bên A:</p>
+<p>- Bên A có quyền đơn phương tạm ngưng hoặc hủy bỏ hợp đồng trong trường hợp Bên B chậm thực hiện hợp đồng hoặc vi phạm các điều khoản hợp đồng.</p>
+<p>- Bên A tạo điều kiện thuận lợi để Bên B bàn giao hàng hóa.</p>
+<p>- Bên A thanh toán cho Bên B đúng theo Điều II của hợp đồng này.</p>
+<p>- Bên A có trách nhiệm cùng với Bên B tiến hành kiểm tra giao nhận thiết bị và ký biên bản bàn giao hàng hóa.</p>
+<p>- Trường hợp Bên A thanh toán chậm so với hợp đồng thì phải chịu phạt 1% số tiền trả chậm mỗi ngày nhưng không chậm quá 08 ngày.</p>
+<p class="sub">2. Quyền và trách nhiệm Bên B:</p>
+<p>- Bên B có quyền tạm ngưng hoặc đơn phương hủy bỏ hợp đồng nếu Bên A vi phạm các điều khoản của hợp đồng.</p>
+<p>- Bên B có trách nhiệm hỗ trợ kỹ thuật cho Bên A khi cần tư vấn.</p>
+<p>- Hàng hóa Bên B cung cấp là mới 100%, chưa qua sử dụng, đảm bảo đúng chủng loại, tiêu chuẩn kỹ thuật; nếu Bên B giao không đúng như thỏa thuận trong hợp đồng, Bên A có quyền yêu cầu Bên B bàn giao thay thế hàng hóa theo đúng thỏa thuận trong vòng 03 ngày làm việc.</p>
+<p>- Chịu trách nhiệm bảo hành theo đúng Điều III của hợp đồng.</p>
+<p>- Bên B chịu trách nhiệm về tính hợp pháp của hàng hóa và hàng hóa có xuất xứ rõ ràng.</p>
+<p>- Bên B có trách nhiệm kê khai và hoàn thành nghĩa vụ nộp thuế cho cơ quan thuế đối với các khoản thuế, phí của Bên B liên quan tới hợp đồng này.</p>
+<p>- Nếu Bên B không giao hàng đúng thời hạn hợp đồng do nguyên nhân chủ quan thì bị phạt 1% giá trị hợp đồng cho mỗi ngày chậm tiến độ và không kéo dài quá 08 ngày.</p>
+
+<p class="art">ĐIỀU V: TRƯỜNG HỢP BẤT KHẢ KHÁNG</p>
+<p>- Sự kiện bất khả kháng là sự kiện xảy ra mang tính khách quan và nằm ngoài tầm kiểm soát của các bên như: dịch bệnh, động đất, bão, lũ, lụt, lốc, sóng thần, hỏa hoạn, chiến tranh hoặc các nguy cơ xảy ra chiến tranh và các thảm họa khác; sự thay đổi chính sách hoặc việc ngăn cấm của cơ quan có thẩm quyền,...</p>
+<p>- Việc một bên không hoàn thành nghĩa vụ của mình do sự kiện bất khả kháng sẽ không phải là cơ sở để bên kia chấm dứt hợp đồng. Tuy nhiên, bên bị ảnh hưởng bởi sự kiện bất khả kháng có nghĩa vụ phải tiến hành các biện pháp ngăn ngừa hợp lý và các biện pháp thay thế cần thiết để hạn chế tối đa ảnh hưởng do sự kiện bất khả kháng gây ra, và thông báo kịp thời cho bên kia về sự kiện bất khả kháng xảy ra.</p>
+<p>- Trong trường hợp xảy ra sự kiện bất khả kháng, thời gian thực hiện hợp đồng sẽ được kéo dài bằng thời gian diễn ra sự kiện bất khả kháng mà bên bị ảnh hưởng không thể thực hiện các nghĩa vụ của mình theo hợp đồng.</p>
+
+<p class="art">ĐIỀU VI: ĐIỀU KHOẢN CHUNG</p>
+<p>- Hai bên cam kết thực hiện tất cả các điều khoản đã được quy định trong hợp đồng này. Không được tự ý thay đổi, sửa chữa hay hủy bỏ hợp đồng. Trong quá trình thực hiện nếu có khó khăn gì thì hai bên cùng bàn bạc thống nhất hướng giải quyết.</p>
+<p>- Mọi thay đổi khác với hợp đồng này phải được hai bên thỏa thuận bằng văn bản.</p>
+<p>- Hai bên cam kết thực hiện nghiêm chỉnh các điều khoản quy định trong hợp đồng này và các phụ lục hợp đồng (nếu có). Mọi tranh chấp phát sinh sẽ được hai bên giải quyết thông qua thương lượng trên nguyên tắc hợp tác và tôn trọng lẫn nhau. Các tranh chấp hai bên không tự giải quyết được sẽ do {{seller.court}} giải quyết và hai bên thực hiện.</p>
+<p>- Sau khi hai bên đã thực hiện hoàn tất và đầy đủ các nghĩa vụ của mình và không còn bất cứ tranh chấp nào liên quan giữa hai bên thì hợp đồng này coi như được thanh lý, trừ điều khoản bảo hành {{contract.warranty_months}} tháng đối với {{contract.warranty_subject}}.</p>
+<p>- Hợp đồng này có hiệu lực kể từ ngày ký.</p>
+<p>- Hợp đồng này được lập thành 02 bản, Bên A giữ 01 bản, Bên B giữ 01 bản, có giá trị pháp lý như nhau.</p>
+{{#extra_terms_html}}<p>{{{extra_terms_html}}}</p>{{/extra_terms_html}}
+
+<table class="sign">
+  <tr><td class="b">ĐẠI DIỆN BÊN B</td><td class="b">ĐẠI DIỆN BÊN A</td></tr>
+  <tr><td class="b">Giám đốc</td><td class="b">{{buyer.position_raw}}</td></tr>
+  <tr><td class="space">{{#opt.show_stamp}}{{#assets.con_dau}}<img class="stamp" src="{{{assets.con_dau}}}" alt="">{{/assets.con_dau}}{{/opt.show_stamp}}{{#opt.show_signature_image}}{{#assets.chu_ky}}<img class="sig" src="{{{assets.chu_ky}}}" alt="">{{/assets.chu_ky}}{{/opt.show_signature_image}}</td><td class="space"></td></tr>
+  <tr><td class="b">{{seller.signer_name_upper}}</td><td class="b">{{buyer.rep_upper}}</td></tr>
+</table>
+{{#footer_html}}<div class="footer">{{{footer_html}}}</div>{{/footer_html}}
+</body></html>

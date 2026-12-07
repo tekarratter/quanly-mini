@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quotation {{quote.number}}</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  :root { --p: {{opt.primary_color}}; --a: {{opt.accent_color}}; }
+  body { font-family: {{{opt.font_family}}}; font-size: {{opt.font_size}}; color: {{opt.text_color}}; margin: 0; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .top h1 { font-size: 30px; margin: 0; color: var(--p); letter-spacing: 3px; }
+  .top .type { color: #6b7280; font-size: 12px; margin-top: 2px; }
+  .co { text-align: right; line-height: 1.5; font-size: 11.5px; color: #555; }
+  .co b { font-size: 14px; color: #111; }
+  .co img { max-height: {{opt.logo_height}}; max-width: 200px; display: block; margin-left: auto; margin-bottom: 6px; }
+  hr { border: 0; border-top: 2px solid var(--p); margin: 12px 0; }
+  .two { display: flex; justify-content: space-between; gap: 30px; margin-bottom: 14px; }
+  .two > div { line-height: 1.6; }
+  .lbl { color: var(--p); font-weight: 700; text-transform: uppercase; font-size: 10.5px; letter-spacing: .5px; }
+  .meta td { padding: 1px 0 1px 12px; text-align: right; }
+  table.items { width: 100%; border-collapse: collapse; }
+  table.items th { text-align: left; background: var(--p); color: #fff; padding: 7px 6px; font-size: 11.5px; }
+  table.items td { padding: 7px 6px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+  table.items tr:nth-child(even) td { background: var(--a); }
+  .r, table.items th.r { text-align: right; white-space: nowrap; }
+  .d { color: #777; font-size: 11px; margin-top: 2px; }
+  .specs { color: #555; font-size: 10.5px; margin-top: 4px; border-left: 2px solid var(--p); padding-left: 6px; }
+  .thumb { max-width: 70px; max-height: 70px; border-radius: 4px; }
+  .tot { width: 46%; margin-left: auto; margin-top: 8px; border-collapse: collapse; }
+  .tot td { padding: 4px 6px; }
+  .tot .g td { border-top: 2px solid var(--p); font-weight: 700; font-size: 14px; color: var(--p); }
+  .words { text-align: right; font-style: italic; color: #555; margin-top: 4px; }
+  h3 { color: var(--p); font-size: 12px; text-transform: uppercase; margin: 18px 0 6px; letter-spacing: .5px; }
+  .kv td { padding: 3px 10px 3px 0; vertical-align: top; }
+  .kv td:first-child { font-weight: 600; white-space: nowrap; width: 120px; }
+  .sign { display: flex; justify-content: space-between; margin-top: 30px; text-align: center; page-break-inside: avoid; }
+  .sign > div { width: 45%; }
+  .sign .space { height: 70px; display: flex; align-items: center; justify-content: center; }
+  .sign .space img { max-height: 80px; }
+  .footer { margin-top: 24px; text-align: center; color: #777; font-size: 10.5px; border-top: 1px solid #e5e5e5; padding-top: 6px; }
+  tr { page-break-inside: avoid; }
+  {{{opt.custom_css}}}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1>QUOTATION</h1>
+      {{#quote.type_name}}<div class="type">{{quote.type_name}}</div>{{/quote.type_name}}
+    </div>
+    <div class="co">
+      {{#company.has_logo}}<img src="{{{company.logo}}}" alt="logo">{{/company.has_logo}}
+      <b>{{company.name}}</b><br>
+      {{#company.address}}{{company.address}}<br>{{/company.address}}
+      {{#company.phone}}Tel: {{company.phone}}{{/company.phone}} {{#company.email}}· {{company.email}}{{/company.email}}<br>
+      {{#company.website}}{{company.website}}<br>{{/company.website}}
+      {{#company.tax_code}}Tax ID: {{company.tax_code}}{{/company.tax_code}}
+    </div>
+  </div>
+  <hr>
+  <div class="two">
+    {{#opt.show_customer_box}}
+    <div>
+      <span class="lbl">Prepared for</span><br>
+      <b>{{customer.name}}</b><br>
+      {{#customer.company}}{{customer.company}}<br>{{/customer.company}}
+      {{#customer.address}}{{customer.address}}<br>{{/customer.address}}
+      {{#customer.phone}}{{customer.phone}}<br>{{/customer.phone}}{{#customer.email}}{{customer.email}}{{/customer.email}}
+      {{#opt.show_extra}}{{#extra_list}}<br>{{key}}: {{value}}{{/extra_list}}{{/opt.show_extra}}
+    </div>
+    {{/opt.show_customer_box}}
+    <table class="meta">
+      <tr><td class="lbl">Quote No.</td><td><b>{{quote.number}}</b></td></tr>
+      <tr><td class="lbl">Date</td><td>{{quote.date}}</td></tr>
+      <tr><td class="lbl">Valid until</td><td>{{quote.valid_until}}</td></tr>
+      {{#quote.version}}<tr><td class="lbl">Revision</td><td>{{quote.version}}</td></tr>{{/quote.version}}
+    </table>
+  </div>
+
+  {{#quote.title}}<p><b>Subject: {{quote.title}}</b></p>{{/quote.title}}
+  <p>{{#intro_html}}{{{intro_html}}}{{/intro_html}}{{^intro_html}}Dear {{customer.name}}, thank you for your interest. We are pleased to submit our quotation as follows:{{/intro_html}}</p>
+
+  <table class="items">
+    <thead><tr>
+      <th style="width:30px">#</th>
+      {{#opt.show_images}}<th style="width:80px">Image</th>{{/opt.show_images}}
+      <th>Description</th>
+      {{#opt.show_unit}}<th style="width:50px">Unit</th>{{/opt.show_unit}}
+      <th class="r" style="width:70px">Qty</th>
+      <th class="r" style="width:100px">Unit price</th>
+      <th class="r" style="width:110px">Amount</th>
+    </tr></thead>
+    <tbody>
+    {{#items}}
+      <tr>
+        <td>{{index}}</td>
+        {{#opt.show_images}}<td>{{#has_image}}<img class="thumb" src="{{{image}}}">{{/has_image}}</td>{{/opt.show_images}}
+        <td><b>{{name}}</b>{{#opt.show_code}}{{#code}} <span class="d">({{code}})</span>{{/code}}{{/opt.show_code}}
+          {{#opt.show_description}}{{#has_description}}<div class="d">{{{description_html}}}</div>{{/has_description}}{{/opt.show_description}}
+          {{#opt.show_size}}{{#has_size}}<div class="d">Size: {{size}}</div>{{/has_size}}{{/opt.show_size}}
+          {{#opt.show_attrs}}{{#has_attrs}}<div class="d">{{#attrs}}{{label}}: {{value}}{{^last}} · {{/last}}{{/attrs}}</div>{{/has_attrs}}{{/opt.show_attrs}}
+          {{#opt.show_specs}}{{#has_specs}}<div class="specs">{{{specs_html}}}</div>{{/has_specs}}{{/opt.show_specs}}</td>
+        {{#opt.show_unit}}<td>{{unit}}</td>{{/opt.show_unit}}
+        <td class="r">{{qty_fmt}}</td><td class="r">{{unit_price_fmt}}</td><td class="r">{{amount_fmt}}</td>
+      </tr>
+    {{/items}}
+    </tbody>
+  </table>
+
+  <table class="tot">
+    <tr><td>Subtotal</td><td class="r">{{subtotal}} {{currency}}</td></tr>
+    {{#has_discount}}<tr><td>Discount</td><td class="r">- {{discount}} {{currency}}</td></tr>{{/has_discount}}
+    {{#has_vat}}<tr><td>VAT ({{vat_percent}}%)</td><td class="r">{{vat_amount}} {{currency}}</td></tr>{{/has_vat}}
+    <tr class="g"><td>TOTAL</td><td class="r">{{total}} {{currency}}</td></tr>
+  </table>
+  {{#opt.show_total_words}}<div class="words">In words: {{total_words_en}}</div>{{/opt.show_total_words}}
+
+  {{#has_terms}}<h3>Terms &amp; conditions</h3>
+  <table class="kv">{{#terms}}<tr><td>{{label_en}}:</td><td>{{{text_en_html}}}</td></tr>{{/terms}}</table>{{/has_terms}}
+  {{#quote.has_notes}}<h3>Notes</h3><div>{{{quote.notes_html}}}</div>{{/quote.has_notes}}
+  {{#opt.show_bank}}{{#company.has_bank}}<h3>Bank details</h3><div>{{{company.bank_html}}}</div>{{/company.has_bank}}{{/opt.show_bank}}
+
+  {{#opt.show_signature}}
+  <div class="sign">
+    <div><b>ACCEPTED BY CUSTOMER</b><div class="space"></div>Signature &amp; date</div>
+    <div><b>{{company.name}}</b><div>{{company.signer_title}}</div>
+      <div class="space">{{#assets.chu_ky}}<img src="{{{assets.chu_ky}}}">{{/assets.chu_ky}}{{#assets.con_dau}}<img src="{{{assets.con_dau}}}">{{/assets.con_dau}}</div>
+      <b>{{company.signer_name}}</b></div>
+  </div>
+  {{/opt.show_signature}}
+  {{#footer_html}}<div class="footer">{{{footer_html}}}</div>{{/footer_html}}
+</body>
+</html>
