@@ -71,7 +71,7 @@ async function openHandoverEditor(id, preset = {}) {
         ${inp('receiver_phone', 'Điện thoại (tuỳ chọn, có thì in)', h.receiver_phone)}
       </div>
     </details>
-    <details class="box"><summary>Bên giao (Viettech – mặc định lấy người ký ở Cài đặt)</summary>
+    <details class="box"><summary>Bên giao (DataPower – mặc định lấy người ký ở Cài đặt)</summary>
       <div class="grid g3" style="margin-top:8px">
         ${inp('giver_rep', 'Ông/Bà', h.giver_rep)}${inp('giver_position', 'Chức danh', h.giver_position)}${inp('giver_dept', 'Bộ phận', h.giver_dept)}
       </div>

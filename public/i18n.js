@@ -3,7 +3,7 @@
 window.LANGS = { vi: 'Tiếng Việt', en: 'English' };
 window.I18N = {
   vi: {
-    app_name: 'Quản Lý Viettech',
+    app_name: 'Quản lí DataPower',
     hd_extra: 'Thông tin thêm cho hợp đồng mua bán', hd_extra_hint: 'Hợp đồng dùng tên, địa chỉ, điện thoại, MST, người ký, chức vụ ở trên; các ô dưới đây chỉ in trên hợp đồng.',
     hd_signer_gender: 'Danh xưng người ký (Ông/Bà)', hd_company_fax: 'Fax', hd_seller_short: 'Viết tắt công ty trong số HĐ (vd VT)',
     hd_bank_account: 'Số tài khoản (in trên HĐ)', hd_bank_short: 'Ngân hàng – ghi ngắn (vd NH BIDV Bà Rịa)', hd_bank_full: 'Ngân hàng – ghi đầy đủ (Điều II mẫu 2)',
@@ -70,7 +70,7 @@ window.I18N = {
     mcp_info: 'Kết nối MCP cho AI', platform: 'Nền tảng',
   },
   en: {
-    app_name: 'Viettech Manager',
+    app_name: 'DataPower Manager',
     nav_quotes: 'Quotes', nav_contracts: 'Sales contracts', nav_handovers: 'Handover records', nav_warranties: 'Warranty', nav_distributors: 'Distributors', nav_customers: 'Customers', nav_products: 'Products', nav_templates: 'Contract & quote templates', nav_terms: 'Terms sets', nav_settings: 'Settings', nav_users: 'Users & permissions', nav_system: 'System', nav_audit: 'Audit log',
     logout: 'Log out', login: 'Log in', password: 'Password',
     search: 'Search…', add: 'Add', save: 'Save', cancel: 'Cancel', close: 'Close', delete: 'Delete', edit: 'Edit', duplicate: 'Duplicate', view: 'View',

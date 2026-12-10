@@ -1,4 +1,4 @@
-// Biên bản bàn giao (BBBG): lưu kèm báo giá / hợp đồng, tự tạo khi khách đồng ý báo giá, in PDF / Word theo mẫu BBBG Viettech,
+// Biên bản bàn giao (BBBG): lưu kèm báo giá / hợp đồng, tự tạo khi khách đồng ý báo giá, in PDF / Word theo mẫu BBBG DataPower,
 // lưu kèm file biên bản đã ký (scan / ảnh / docx).
 import fs from 'node:fs';
 import path from 'node:path';
