@@ -292,7 +292,7 @@ app.get('/api/system', h(() => ({ lan: { ...Y.sys().lan, urls: Y.lanUrls(), host
 app.put('/api/system/lan', h((req) => Y.saveSys('lan', { enabled: !!req.body?.enabled })));
 app.put('/api/telegram', h((req) => TG.saveTelegram(req.body || {})));
 app.post('/api/telegram/chats', h(() => TG.findChats()));
-app.post('/api/telegram/test', h(() => TG.send('✅ Quản Lý Viettech đã kết nối Telegram')));
+app.post('/api/telegram/test', h(() => TG.send('✅ Quản lí DataPower đã kết nối Telegram')));
 app.post('/api/telegram/report', h(async () => TG.send(await TG.report(1))));
 app.put('/api/backup/config', h((req) => {
   const b = req.body || {}, keep = Number(b.keep), dir = String(b.extra_dir || '').trim();

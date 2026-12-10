@@ -278,7 +278,7 @@ export function buildMcpServer({ baseUrl = '' } = {}) {
   const C_STATUS = z.enum(['draft', 'signed', 'delivered', 'paid', 'cancelled']).describe('draft=Nháp, signed=Đã ký, delivered=Đã giao hàng, paid=Đã thanh toán, cancelled=Đã huỷ');
   const cItem = z.object({ name: z.string(), unit: z.string().optional(), qty: z.number().optional(), unit_price: z.number().optional().describe('đơn giá; mẫu 2 (vat_mode=inclusive) là giá ĐÃ gồm VAT'), description: z.string().optional(), code: z.string().optional() }).passthrough();
   const contractFields = {
-    template_id: z.number().optional(), template_code: z.string().optional().describe('mau1 = HĐ mua bán (Viettech Bên A, VAT tách riêng) · mau2 = HĐ kinh tế (khách Bên A, giá đã gồm VAT). Xem list_contract_templates'),
+    template_id: z.number().optional(), template_code: z.string().optional().describe('mau1 = HĐ mua bán (DataPower Bên A, VAT tách riêng) · mau2 = HĐ kinh tế (khách Bên A, giá đã gồm VAT). Xem list_contract_templates'),
     number: z.string().optional().describe('bỏ trống = tự đánh số dạng DDMM/HĐKT/VT-<viết tắt bên mua>'),
     contract_date: z.string().optional().describe('YYYY-MM-DD, mặc định hôm nay'), status: C_STATUS.optional(),
     customer_id: z.number().optional(), quote_id: z.number().optional(),

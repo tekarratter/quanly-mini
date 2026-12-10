@@ -399,7 +399,7 @@ async function pageProducts(main) {
       <select id="pc" style="max-width:220px"><option value="">${t('all_categories')}</option>${META.categories.map((c) => `<option>${esc(c)}</option>`).join('')}</select></div><div id="plist"></div>`;
   const load = guard(async () => {
     const rows = await api('GET', `/api/products?include_inactive=1&search=${encodeURIComponent($('#ps').value)}&category=${encodeURIComponent($('#pc').value)}`);
-    // Viettech: giá vốn (trường mở rộng gia_von) hiện ngay sau Giá lẻ, định dạng tiền
+    // DataPower: giá vốn (trường mở rộng gia_von) hiện ngay sau Giá lẻ, định dạng tiền
     const costF = META.product_fields.find((f) => f.key === 'gia_von' && f.show_in_list);
     const lf = META.product_fields.filter((f) => f.show_in_list && f !== costF);
     $('#plist').innerHTML = rows.length ? `<table class="list"><thead><tr><th>${t('code')}</th><th>${t('name')}</th><th>${t('category')}</th>${lf.map((f) => `<th>${esc(fieldLabel(f))}</th>`).join('')}<th>${t('unit')}</th>

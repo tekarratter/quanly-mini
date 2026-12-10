@@ -62,7 +62,7 @@ export async function createBackup(reason = 'tay') {
   const files = fs.existsSync(HANDOVER_DIR)
     ? fs.readdirSync(HANDOVER_DIR, { withFileTypes: true }).filter((f) => f.isFile()).map((f) => ({ name: f.name, data: fs.readFileSync(path.join(HANDOVER_DIR, f.name)).toString('base64') })) : [];
   const counts = Object.fromEntries(DATA_TABLES.map((t) => [t, tables[t].length]));
-  const buf = await gzip(JSON.stringify({ app: 'quan-ly-viettech', format: 1, created_at: new Date().toISOString(), reason, counts, tables, files }));
+  const buf = await gzip(JSON.stringify({ app: 'quan-ly-datapower', format: 1, created_at: new Date().toISOString(), reason, counts, tables, files }));
   const name = `quanly-${stamp()}-${reason}.qmbak`;
   const file = path.join(BACKUP_DIR, name);
   fs.writeFileSync(file + '.tmp', buf);
@@ -95,7 +95,7 @@ export async function readBackup(buf) {
   let d;
   try { d = JSON.parse(await new Promise((res, rej) => zlib.gunzip(buf, { maxOutputLength: 1024 ** 3 }, (e, r) => (e ? rej(e) : res(r.toString('utf8')))))); }
   catch { throw new AppError('File sao lưu bị hỏng hoặc không đúng định dạng'); }
-  if (d.app !== 'quan-ly-viettech' || d.format !== 1 || !d.tables) throw new AppError('Đây không phải file sao lưu của Quản Lý Viettech');
+  if (!['quan-ly-datapower', 'quan-ly-viettech'].includes(d.app) || d.format !== 1 || !d.tables) throw new AppError('Đây không phải file sao lưu của Quản lí DataPower');
   // bản sao lưu cũ chưa có danh mục nhà phân phối: bỏ qua, giữ danh mục hiện tại
   const missing = (t) => LATER.includes(t) && d.tables[t] === undefined && d.counts?.[t] === undefined;
   for (const t of DATA_TABLES) if (!missing(t)) if (!Array.isArray(d.tables[t]) || d.tables[t].length !== d.counts?.[t]) throw new AppError(`File sao lưu thiếu dữ liệu bảng ${t}`);

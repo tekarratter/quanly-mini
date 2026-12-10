@@ -366,10 +366,10 @@ async function seed() {
   if (await count('contract_templates') === 0) {
     const ins = `INSERT INTO ${T.contract_templates} (code, name, html, options, vat_mode, number_kind, description, is_default, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
     const rd = (f) => fs.readFileSync(path.join(ROOT, 'templates', f), 'utf8');
-    await run(ins, ['mau1', 'Mẫu 1 – Hợp đồng mua bán (Viettech là Bên A, VAT tách riêng)', rd('hdmb-mau1.html'), JSON.stringify({ title_text: 'HỢP ĐỒNG MUA BÁN' }), 'exclusive', 'HĐMB',
-      'Bên bán (A) = Viettech, bên mua (B) = khách. Bảng: Cộng tiền hàng + Thuế GTGT + Tổng thanh toán. Thanh toán 15 ngày, giao hàng tại địa điểm.', 0, ts, ts]);
+    await run(ins, ['mau1', 'Mẫu 1 – Hợp đồng mua bán (DataPower là Bên A, VAT tách riêng)', rd('hdmb-mau1.html'), JSON.stringify({ title_text: 'HỢP ĐỒNG MUA BÁN' }), 'exclusive', 'HĐMB',
+      'Bên bán (A) = DataPower, bên mua (B) = khách. Bảng: Cộng tiền hàng + Thuế GTGT + Tổng thanh toán. Thanh toán 15 ngày, giao hàng tại địa điểm.', 0, ts, ts]);
     await run(ins, ['mau2', 'Mẫu 2 – Hợp đồng kinh tế (khách là Bên A, giá đã gồm VAT)', rd('hdmb-mau2.html'), JSON.stringify({ title_text: 'HỢP ĐỒNG KINH TẾ' }), 'inclusive', 'HĐKT',
-      'Bên mua (A) = khách, bên bán (B) = Viettech. Đơn giá đã gồm VAT; có bảo hành, quyền & trách nhiệm, bất khả kháng. Số dạng DDMM/HĐKT/VT-XX.', 1, ts, ts]);
+      'Bên mua (A) = khách, bên bán (B) = DataPower. Đơn giá đã gồm VAT; có bảo hành, quyền & trách nhiệm, bất khả kháng. Số dạng DDMM/HĐKT/VT-XX.', 1, ts, ts]);
   }
   // mẫu HĐ cũ chưa có tuỳ chọn → gán tiêu đề mặc định
   for (const r of await all(`SELECT id, code FROM ${T.contract_templates} WHERE options IS NULL OR options = ''`)) {
